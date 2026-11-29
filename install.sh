@@ -257,6 +257,17 @@ if [[ -f "$DOTFILES/system/udev/99-ethernet-fix.rules" ]]; then
     sudo install -m 644 "$DOTFILES/system/udev/99-ethernet-fix.rules" /etc/udev/rules.d/99-ethernet-fix.rules
     sudo udevadm control --reload-rules
 fi
+# Local fixes to files owned by the omarchy package (e.g. clipboard manager
+# image paste into terminals). A pacman hook re-applies them after every
+# omarchy upgrade; run once now so they're live immediately.
+if [[ -d "$DOTFILES/system/omarchy-patches" ]]; then
+    sudo install -Dm 755 "$DOTFILES/system/omarchy-patches/omarchy-local-patches" /usr/local/bin/omarchy-local-patches
+    sudo install -Dm 644 "$DOTFILES/system/omarchy-patches/95-omarchy-local-patches.hook" /etc/pacman.d/hooks/95-omarchy-local-patches.hook
+    sudo install -d /usr/local/share/omarchy-local-patches
+    sudo rm -f /usr/local/share/omarchy-local-patches/*.patch
+    sudo install -m 644 "$DOTFILES"/system/omarchy-patches/*.patch /usr/local/share/omarchy-local-patches/
+    sudo /usr/local/bin/omarchy-local-patches
+fi
 # updatedb only prunes plain "fuse", not subtyped mounts. Crawling the rclone
 # OneDrive / gvfs mounts left it stuck in a FUSE lookup, which blocked suspend
 # ("1 tasks refusing to freeze: updatedb") and preceded a gvfsd-fuse crash.

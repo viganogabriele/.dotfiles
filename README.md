@@ -240,7 +240,7 @@ those away from the default, add it then — see `AGENTS.md` for the rule.
 | `battery/`, `kbd-backlight/`, `nightlight/` | Omarchy systemd timers — see [Laptop vs. desktop](#-laptop-vs-desktop) |
 | `xcompose/`, `uwsm/` | `.XCompose`, uwsm environment overrides |
 | `personal/` | Own scripts (VPN autostart, etc.) |
-| `system/` | Not stowed — udev rule + helper script installed straight to `/etc` and `/usr/local/bin` |
+| `system/` | Not stowed — udev rule + helper script installed straight to `/etc` and `/usr/local/bin`; `omarchy-patches/` holds local fixes to Omarchy-owned files (clipboard image paste into terminals), re-applied by a pacman hook after every `omarchy` upgrade |
 | `waybar/`, `walker/`, `swayosd/` | Retired by Quattro, kept for reference only |
 
 ## 🛠️ Scripts

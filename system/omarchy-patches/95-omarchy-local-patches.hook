@@ -1,0 +1,10 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = omarchy
+
+[Action]
+Description = Re-applying local Omarchy patches...
+When = PostTransaction
+Exec = /usr/local/bin/omarchy-local-patches
