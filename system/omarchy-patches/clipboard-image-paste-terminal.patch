@@ -1,0 +1,22 @@
+--- usr/bin/omarchy-clipboard-paste-file
++++ usr/bin/omarchy-clipboard-paste-file
+@@ -30,4 +30,19 @@
+ fi
+ 
+ sleep 0.15
++
++# Terminals only paste text on Shift+Insert, so an image goes nowhere. TUIs
++# like Claude Code read images from the clipboard on Ctrl+V instead. Send it
++# to the focused surface through Hyprland (as default/hypr/bindings/clipboard.lua
++# does) so a still-held SUPER can't turn it into SUPER+CTRL+V.
++if hyprctl activewindow -j 2>/dev/null | jq -e '(.tags // []) | map(sub("\\*$"; "")) | index("terminal")' >/dev/null; then
++  hyprctl eval '
++    hl.dispatch(hl.dsp.send_key_state({ mods = "CTRL", key = "V", state = "down" }))
++    hl.timer(function()
++      hl.dispatch(hl.dsp.send_key_state({ mods = "CTRL", key = "V", state = "up" }))
++    end, { timeout = 50, type = "oneshot" })
++  ' >/dev/null 2>&1 || true
++  exit
++fi
++
+ wtype -M shift -k Insert -m shift 2>/dev/null || true

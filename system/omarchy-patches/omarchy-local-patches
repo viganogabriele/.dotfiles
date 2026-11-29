@@ -1,0 +1,21 @@
+#!/bin/bash
+# Re-apply local fixes to files shipped by the omarchy package. Run by the
+# pacman hook after every omarchy install/upgrade, which would otherwise
+# overwrite them. Patches use paths relative to / (patch -d / -p0).
+# Idempotent: already-applied patches are skipped, ones that no longer
+# apply (upstream changed the file) are reported and left alone.
+
+dir=/usr/local/share/omarchy-local-patches
+shopt -s nullglob
+
+for p in "$dir"/*.patch; do
+  name=$(basename "$p")
+  if patch -d / -p0 -R --dry-run -s -f < "$p" >/dev/null 2>&1; then
+    echo "omarchy-local-patches: $name already applied"
+  elif patch -d / -p0 -N --dry-run -s -f < "$p" >/dev/null 2>&1; then
+    patch -d / -p0 -N -s -f --no-backup-if-mismatch < "$p" && echo "omarchy-local-patches: applied $name"
+  else
+    echo "omarchy-local-patches: WARNING $name no longer applies (upstream changed or fixed it?)" >&2
+  fi
+done
+exit 0
