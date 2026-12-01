@@ -154,8 +154,8 @@ noto-fonts-extra
 nss-mdns
 nvidia-open-dkms
 nvidia-utils
-obsidian
 obs-studio
+obsidian
 ollama
 omacalc
 omacut
