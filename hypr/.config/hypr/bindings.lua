@@ -50,7 +50,7 @@ o.bind("SUPER + SHIFT + O", "Btop", 'omarchy-launch-or-focus Btop "omarchy-launc
 -- WhatsApp instead of Gemini/Signal on SUPER+SHIFT+G; SUPER+SHIFT+ALT+G keeps the default WhatsApp binding too.
 hl.unbind("SUPER + SHIFT + G") -- was: Signal
 o.bind("SUPER + SHIFT + G", "WhatsApp", 'omarchy-launch-or-focus-webapp WhatsApp "https://web.whatsapp.com/"')
-o.bind("SUPER + SHIFT + H", "GitHub", 'omarchy launch browser "https://github.com/"')
+o.bind("SUPER + SHIFT + H", "GitHub", 'omarchy launch browser "https://github.com/viganogabriele"')
 
 -- Match Telegram's window class, not a generic title containing "Telegram".
 -- This avoids focusing terminals whose title happens to mention Telegram.
