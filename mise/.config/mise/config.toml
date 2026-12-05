@@ -1,5 +1,6 @@
 [tools]
 gh = { version = "latest", minimum_release_age = "0s", lazy = true }
+node = "26.13.1"
 "npm:playwright" = "latest"
 python = "3.14"
 
