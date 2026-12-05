@@ -222,4 +222,4 @@ alias opencloud='ssh root@192.168.1.13'
 alias cv-make='docker run --rm --user $(id -u):$(id -g) -v "$PWD":/doc -w /doc texlive/texlive:latest make'
 
 # Open Files in the terminal's current directory.
-alias f='nautilus "$PWD" >/dev/null 2>&1 &!'
+alias f='xdg-open "$PWD" >/dev/null 2>&1 &!'
