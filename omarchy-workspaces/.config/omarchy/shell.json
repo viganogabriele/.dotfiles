@@ -46,19 +46,6 @@
       "left": [],
       "right": [
         {
-          "id": "aislandener.galaxy-buds"
-        },
-        {
-          "id": "crmne.hyprmoncfg"
-        },
-        {
-          "hiddenBackends": "",
-          "id": "jkoestinger.vpn"
-        },
-        {
-          "id": "io.github.ajanraj.disposable-email"
-        },
-        {
           "id": "miseriae.gitarchy"
         },
         {
@@ -234,16 +221,29 @@
           "id": "omarchy.tray"
         },
         {
-          "id": "omarchy.mv7plus"
+          "id": "io.github.ajanraj.disposable-email"
         },
         {
-          "id": "omarchy.audio"
+          "id": "crmne.hyprmoncfg"
+        },
+        {
+          "hiddenBackends": "",
+          "id": "jkoestinger.vpn"
+        },
+        {
+          "id": "omarchy.tailscale"
+        },
+        {
+          "id": "aislandener.galaxy-buds"
+        },
+        {
+          "id": "omarchy.mv7plus"
         },
         {
           "id": "omarchy.bluetooth"
         },
         {
-          "id": "omarchy.tailscale"
+          "id": "omarchy.audio"
         },
         {
           "id": "omarchy.network"

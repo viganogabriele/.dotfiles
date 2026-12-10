@@ -140,6 +140,25 @@ opacity uniform when focus changes, and then `hypr.window-layout`, which
 preserves mouse-border resizing, 2px inner gaps, 4px outer gaps and 10px
 window corners across desktop-profile updates.
 
+### Station workspace numbers
+
+Station's indicator gives each workspace number a full icon slot, wider than
+Omarchy's own workspace widget, and labels the tenth workspace `10`. A small
+local patch sizes the numbers like Omarchy's (`Style.space(20)`, only while
+open-app icons are off) and labels the tenth `0`:
+
+```bash
+git -C ~/.config/omarchy/plugins/yakumy.station apply ~/.dotfiles/personal/.local/share/dotfiles/station/omarchy-workspace-numbers.patch
+omarchy-restart-shell
+```
+
+Station's own settings (`~/.config/omarchy/station/config.json`) aren't
+tracked, since they hold this machine's monitor layout. The laptop uses 10
+workspaces, numbers always shown (compact mode Off), style `1 2 3`, open-app
+icons off. `omarchy plugin update` refuses to fast-forward while the patch is
+applied: revert it first with `git checkout lib/bars/StationBar.qml` in the
+plugin dir, update, then re-apply.
+
 ### Galaxy Buds plugin on Omarchy 4.5
 
 The marketplace `aislandener.galaxy-buds` plugin needs two local fixes on

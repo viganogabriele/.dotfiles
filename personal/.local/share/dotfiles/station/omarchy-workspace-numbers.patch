@@ -1,0 +1,41 @@
+diff --git a/lib/bars/StationBar.qml b/lib/bars/StationBar.qml
+index 47e77ac..fa852bd 100644
+--- a/lib/bars/StationBar.qml
++++ b/lib/bars/StationBar.qml
+@@ -50,7 +50,7 @@ Item {
+     perOutput ? (ownNumbers[0] || 1) : stationNumber)
+   readonly property var groupApps: perOutput ? (workspaceApps[screenName] || ({})) : stationApps
+   function labelFor(number) {
+-    if (indicatorStyle === "number") return String(number)
++    if (indicatorStyle === "number") return number === 10 ? "0" : String(number)
+     if (indicatorStyle === "roman") return ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"][number - 1] || String(number)
+     if (indicatorStyle === "kanji") return kanjiNumerals[number - 1] || String(number)
+     return (perOutput ? "W" : "S") + number
+@@ -91,6 +91,9 @@ Item {
+   // Match Omarchy's status controls structurally: one iconSlot per control,
+   // with zero spacing between slots in both orientations.
+   readonly property real primarySlot: Style.bar.iconSlot
++  // Local tweak: with open apps off, size each number like Omarchy's own
++  // workspace widget (Style.space(20)) instead of a full icon slot.
++  readonly property real numberSlot: showApps ? primarySlot : Style.space(20)
+   readonly property real mainGap: 0
+   // With open apps off, only numbers remain, so use Omarchy's own workspace gap:
+   // one step between columns and two between rows.
+@@ -122,7 +125,7 @@ Item {
+   }
+   readonly property real currentOffset: currentGroup ? (vertical ? currentGroup.y : currentGroup.x) : 0
+   property real revealProgress: listed && (alwaysOpen || expanded) ? 1 : 0
+-  readonly property real collapsedExtent: primarySlot
++  readonly property real collapsedExtent: numberSlot
+   readonly property real fullExtent: vertical ? groups.implicitHeight : groups.implicitWidth
+   readonly property real revealExtent: collapsedExtent + Math.max(0, fullExtent - collapsedExtent) * revealProgress
+   readonly property real logoExtent: showLogo ? primarySlot : 0
+@@ -235,7 +238,7 @@ Item {
+               interactive: group.modelData === root.shownNumber || root.revealProgress > 0.99
+               tooltipText: (root.perOutput ? "Workspace " : "Station ") + group.modelData
+               labelVisible: square; hasVisualContent: true
+-              fixedWidth: root.vertical ? root.barSize : root.primarySlot
++              fixedWidth: root.vertical ? root.barSize : root.numberSlot
+               fixedHeight: root.vertical ? root.primarySlot : root.barSize
+               onPressed: root.stationSelected(group.modelData)
+               Text {
