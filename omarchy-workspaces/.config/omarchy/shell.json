@@ -44,12 +44,6 @@
       "centerEnd": [],
       "left": [
         {
-          "id": "omarchy.workspaces"
-        },
-        {
-          "id": "omarchy.menu"
-        },
-        {
           "id": "aislandener.galaxy-buds"
         },
         {
@@ -98,9 +92,6 @@
         },
         {
           "id": "agx.screen-time"
-        },
-        {
-          "id": "agf.agent-activity"
         },
         {
           "id": "omarchy.network"

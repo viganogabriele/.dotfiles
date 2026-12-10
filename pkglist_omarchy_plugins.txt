@@ -1,4 +1,3 @@
-agf.agent-activity https://github.com/angusforbes/omarchy-agent-activity-visualization
 agx.screen-time https://github.com/ax1g/quickshell-screentime-plugin.git
 aislandener.galaxy-buds https://github.com/aislandener/galaxy-buds-control.git
 crmne.hyprmoncfg https://github.com/crmne/omarchy-hyprmoncfg.git
@@ -10,7 +9,6 @@ io.github.spencerbull.omapilot https://github.com/spencerbull/omarchy-omapilot.g
 jkoestinger.vpn https://github.com/jkoestinger/omarchy-vpn.git
 miseriae.gitarchy https://github.com/miseriae/gitarchy.git
 omaplug https://github.com/fross100/omaplug
-pick.screenshot https://github.com/nightdevil00/pick.screenshot.git
 quickshell.spotify https://github.com/stappmus/Omarchy-Spotify.git
 roymelgarv.omarchy-downloads https://github.com/roymelgarv/omarchy-downloads
 yakumy.station https://github.com/Yakumy/Station.git
