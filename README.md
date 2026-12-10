@@ -153,9 +153,12 @@ omarchy-restart-shell
 ```
 
 Station's own settings (`~/.config/omarchy/station/config.json`) aren't
-tracked, since they hold this machine's monitor layout. The laptop uses 10
-workspaces, numbers always shown (compact mode Off), style `1 2 3`, open-app
-icons off. `omarchy plugin update` refuses to fast-forward while the patch is
+tracked, since they hold this machine's monitor layout. The laptop uses
+Non-repetitive mode with workspaces 1-10 on the laptop screen (an external
+monitor then gets 11-20, as the old `workspaces.lua` did), numbers always
+shown (compact mode Off), style `1 2 3`, open-app icons off. Station writes
+its display layout into `hypr/monitors.lua` and its Windows tab into
+`hypr/looknfeel.lua`, both tracked here: review those diffs before syncing. `omarchy plugin update` refuses to fast-forward while the patch is
 applied: revert it first with `git checkout lib/bars/StationBar.qml` in the
 plugin dir, update, then re-apply.
 
