@@ -43,7 +43,8 @@
           ]
         }
       ],
-      "left": [
+      "left": [],
+      "right": [
         {
           "id": "aislandener.galaxy-buds"
         },
@@ -224,9 +225,11 @@
           "showAvailablePercentage": false,
           "syncMode": false,
           "warnThresholdPct": 75
-        }
-      ],
-      "right": [
+        },
+        {
+          "id": "omarchy.spacer",
+          "size": 12
+        },
         {
           "id": "omarchy.tray"
         },
