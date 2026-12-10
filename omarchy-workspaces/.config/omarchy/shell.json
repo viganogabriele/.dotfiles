@@ -1,19 +1,22 @@
 {
   "bar": {
-    "centerAnchor": "omarchy.clock",
     "docked": false,
     "id": "yakumy.station",
     "layout": {
       "center": [
         {
-          "id": "omarchy.weather"
-        },
-        {
           "format": "HH:mm",
           "formatAlt": "d MMMM 'W'ww yyyy",
           "id": "omarchy.clock",
           "verticalFormat": "HH\n—\nmm"
-        },
+        }
+      ],
+      "centerBegin": [
+        {
+          "id": "omarchy.weather"
+        }
+      ],
+      "centerEnd": [
         {
           "id": "omarchy.elsewhen",
           "cities": [
@@ -40,8 +43,6 @@
           ]
         }
       ],
-      "centerBegin": [],
-      "centerEnd": [],
       "left": [
         {
           "id": "aislandener.galaxy-buds"
@@ -57,44 +58,12 @@
           "id": "io.github.ajanraj.disposable-email"
         },
         {
-          "id": "omarchy.mv7plus"
-        },
-        {
-          "id": "omarchy.audio"
-        },
-        {
-          "id": "omarchy.bluetooth"
-        },
-        {
-          "id": "omarchy.tailscale"
-        },
-        {
-          "id": "io.github.jeremylanger.omaspotify"
-        },
-        {
-          "id": "quickshell.spotify"
-        }
-      ],
-      "right": [
-        {
-          "id": "omarchy.tray"
-        },
-        {
-          "id": "roymelgarv.omarchy-downloads"
-        },
-        {
           "id": "miseriae.gitarchy"
         },
         {
           "id": "io.github.spencerbull.omapilot",
           "ttsModel": "eleven_multilingual_v2",
           "ttsVoice": "wyWA56cQNU2KqUW4eCsI"
-        },
-        {
-          "id": "agx.screen-time"
-        },
-        {
-          "id": "omarchy.network"
         },
         {
           "barCycleIntervalSec": 3,
@@ -255,6 +224,26 @@
           "showAvailablePercentage": false,
           "syncMode": false,
           "warnThresholdPct": 75
+        }
+      ],
+      "right": [
+        {
+          "id": "omarchy.tray"
+        },
+        {
+          "id": "omarchy.mv7plus"
+        },
+        {
+          "id": "omarchy.audio"
+        },
+        {
+          "id": "omarchy.bluetooth"
+        },
+        {
+          "id": "omarchy.tailscale"
+        },
+        {
+          "id": "omarchy.network"
         },
         {
           "id": "omarchy.system-update"
