@@ -13,3 +13,4 @@ omaplug https://github.com/fross100/omaplug
 pick.screenshot https://github.com/nightdevil00/pick.screenshot.git
 quickshell.spotify https://github.com/stappmus/Omarchy-Spotify.git
 roymelgarv.omarchy-downloads https://github.com/roymelgarv/omarchy-downloads
+yakumy.station https://github.com/Yakumy/Station.git

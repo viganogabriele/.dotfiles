@@ -1,4 +1,4 @@
--- Personal window geometry from the pre-Ruixen dotfiles configuration.
+-- Personal window geometry.
 -- Load after desktop profiles so updates preserve mouse resizing and spacing.
 hl.config({
   general = {

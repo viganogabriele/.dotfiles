@@ -102,29 +102,14 @@ Not everything worth reproducing on both machines is a dotfile:
   aren't packages and aren't in any pkglist — they won't show up as
   "orphans" in the pacman prune step even when stale. Handle them with
   `omarchy-webapp-remove` directly, not through this repo.
-- **Ruixen Shell** (the bar/shell replacing the stock Omarchy bar, providing
-  the `ruixen.bar`, `ruixen.workspaces`, `ruixen.tray`, etc. widgets
-  referenced in `omarchy-workspaces/.config/omarchy/shell.json`) is
-  installed from `~/dev/ruixen-shell` (clone of
-  `github.com/gitcoder89431/ruixen-shell`, run `./install.sh` from there) —
-  **not** via `omarchy plugin add`. Its plugin dirs under
-  `~/.config/omarchy/plugins/ruixen.*` are plain files, not individual git
-  repos, so `refresh_lists.sh`'s remote-URL check silently skips them: they
-  will **never** appear in `pkglist_omarchy_plugins.txt` and `install.sh`
-  will **not** reinstall Ruixen on a fresh machine. If `shell.json`
-  references `ruixen.*` widget ids, Ruixen must be installed manually first
-  (clone the repo, run its `install.sh`) before those widgets will resolve.
-
-  The local dock-background fix (confirmed on 2026-10-14) is stored in
-  `personal/.local/share/dotfiles/ruixen/same-window-dock.patch`: it keeps
-  the background in BarPanel's widget window instead of FrameWindow's
-  stale Canvas. On the other machine, check/apply this patch to its Ruixen
-  checkout and run Ruixen's `install.sh` before re-applying the shared
-  Hyprland configs. See README's "Ruixen Shell local fix" section. Don't
-  reintroduce the failed geometry/repaint patches: switching the existing
-  renderer was the fix that actually worked. Ruixen installers may replace
-  `looknfeel.lua`; the shared `hypr.opacity` override loads afterwards to
-  keep focused and unfocused window opacity equal.
+- **The bar is Station** (`yakumy.station`, github.com/Yakumy/Station), a
+  marketplace plugin listed in `pkglist_omarchy_plugins.txt` like the others.
+  Ruixen Shell was used before and was removed completely on 2026-12-10;
+  don't reintroduce `ruixen.*` widget ids into `shell.json`.
+- Omarchy can rewrite `~/.config/omarchy/shell.json` as a real file,
+  replacing the stow symlink, so bar changes stop reaching this repo. If
+  `stow omarchy-workspaces` reports a conflict on it, diff the live file
+  against the repo copy, keep the newer content in the repo, then re-stow.
 
 ## Secrets discipline
 

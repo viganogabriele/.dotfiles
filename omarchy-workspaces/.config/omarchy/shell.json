@@ -1,54 +1,17 @@
 {
   "bar": {
-    "id": "ruixen.bar",
-    "position": "top",
-    "transparent": true,
     "centerAnchor": "omarchy.clock",
+    "docked": false,
+    "id": "yakumy.station",
     "layout": {
-      "left": [
-        {
-          "id": "ruixen.workspaces"
-        },
-        {
-          "id": "ruixen.pinnedapps"
-        },
-        {
-          "id": "ruixen.applauncher"
-        },
-        {
-          "id": "aislandener.galaxy-buds"
-        },
-        {
-          "id": "crmne.hyprmoncfg"
-        },
-        {
-          "id": "jkoestinger.vpn",
-          "hiddenBackends": ""
-        },
-        {
-          "id": "io.github.ajanraj.disposable-email"
-        },
-        {
-          "id": "ruixen.stayawake"
-        },
-        {
-          "id": "omarchy.audio"
-        },
-        {
-          "id": "omarchy.bluetooth"
-        },
-        {
-          "id": "omarchy.tailscale"
-        }
-      ],
       "center": [
         {
-          "id": "ruixen.weather"
+          "id": "omarchy.weather"
         },
         {
-          "id": "omarchy.clock",
           "format": "HH:mm",
           "formatAlt": "d MMMM 'W'ww yyyy",
+          "id": "omarchy.clock",
           "verticalFormat": "HH\n—\nmm"
         },
         {
@@ -77,21 +40,88 @@
           ]
         }
       ],
-      "right": [
+      "centerBegin": [],
+      "centerEnd": [],
+      "left": [
         {
-          "id": "ruixen.tray",
-          "hidden": []
+          "id": "omarchy.workspaces"
         },
         {
-          "id": "ruixen.pluginpins"
+          "id": "omarchy.menu"
+        },
+        {
+          "id": "aislandener.galaxy-buds"
+        },
+        {
+          "id": "crmne.hyprmoncfg"
+        },
+        {
+          "hiddenBackends": "",
+          "id": "jkoestinger.vpn"
+        },
+        {
+          "id": "io.github.ajanraj.disposable-email"
+        },
+        {
+          "id": "omarchy.mv7plus"
+        },
+        {
+          "id": "omarchy.audio"
+        },
+        {
+          "id": "omarchy.bluetooth"
+        },
+        {
+          "id": "omarchy.tailscale"
+        },
+        {
+          "id": "io.github.jeremylanger.omaspotify"
+        },
+        {
+          "id": "quickshell.spotify"
+        }
+      ],
+      "right": [
+        {
+          "id": "omarchy.tray"
+        },
+        {
+          "id": "roymelgarv.omarchy-downloads"
+        },
+        {
+          "id": "miseriae.gitarchy"
+        },
+        {
+          "id": "io.github.spencerbull.omapilot",
+          "ttsModel": "eleven_multilingual_v2",
+          "ttsVoice": "wyWA56cQNU2KqUW4eCsI"
+        },
+        {
+          "id": "agx.screen-time"
+        },
+        {
+          "id": "agf.agent-activity"
         },
         {
           "id": "omarchy.network"
         },
         {
+          "barCycleIntervalSec": 3,
+          "barCycleSlots": 1,
+          "barLabelMode": "full",
+          "barMode": "all",
+          "colorfulUsageMeters": false,
+          "criticalThresholdPct": 90,
           "id": "io.github.viganogabriele.agent-usage-plus",
-          "refreshIntervalSec": 300,
+          "notificationsEnabled": true,
+          "openInDetailedView": false,
+          "providerOrder": "[\"claude\",\"codex\"]",
           "providers": {
+            "agy": {
+              "barRole": "fixed",
+              "enabled": false,
+              "showInBar": false
+            },
             "claude": {
               "barLabelMode": "full",
               "barRole": "fixed",
@@ -105,6 +135,11 @@
               "enabled": true,
               "primary": false,
               "showInBar": true
+            },
+            "copilot": {
+              "barRole": "fixed",
+              "enabled": false,
+              "showInBar": false
             },
             "cursor": {
               "barLabelMode": "icon",
@@ -139,10 +174,55 @@
               "primary": false,
               "showInBar": false
             },
+            "grok": {
+              "barRole": "fixed",
+              "enabled": false,
+              "showInBar": false
+            },
+            "grokbot": {
+              "barRole": "fixed",
+              "enabled": false,
+              "showInBar": false
+            },
+            "hermes": {
+              "barRole": "fixed",
+              "enabled": false,
+              "showInBar": false
+            },
+            "kimchi": {
+              "barRole": "fixed",
+              "enabled": false,
+              "showInBar": false
+            },
             "kimi": {
               "barRole": "fixed",
               "enabled": false,
               "primary": false,
+              "showInBar": false
+            },
+            "local": {
+              "barRole": "fixed",
+              "enabled": false,
+              "showInBar": false
+            },
+            "minimax": {
+              "barRole": "fixed",
+              "enabled": false,
+              "showInBar": false
+            },
+            "muse": {
+              "barRole": "fixed",
+              "enabled": false,
+              "showInBar": false
+            },
+            "ollama": {
+              "barRole": "fixed",
+              "enabled": false,
+              "showInBar": false
+            },
+            "opencode": {
+              "barRole": "fixed",
+              "enabled": false,
               "showInBar": false
             },
             "openrouter": {
@@ -150,6 +230,21 @@
               "barRole": "fixed",
               "enabled": false,
               "primary": false,
+              "showInBar": false
+            },
+            "qwen": {
+              "barRole": "fixed",
+              "enabled": false,
+              "showInBar": false
+            },
+            "synthetic": {
+              "barRole": "fixed",
+              "enabled": false,
+              "showInBar": false
+            },
+            "vibe": {
+              "barRole": "fixed",
+              "enabled": false,
               "showInBar": false
             },
             "xai": {
@@ -163,113 +258,28 @@
               "enabled": false,
               "primary": false,
               "showInBar": false
-            },
-            "agy": {
-              "enabled": false,
-              "showInBar": false,
-              "barRole": "fixed"
-            },
-            "copilot": {
-              "enabled": false,
-              "showInBar": false,
-              "barRole": "fixed"
-            },
-            "grok": {
-              "enabled": false,
-              "showInBar": false,
-              "barRole": "fixed"
-            },
-            "grokbot": {
-              "enabled": false,
-              "showInBar": false,
-              "barRole": "fixed"
-            },
-            "hermes": {
-              "enabled": false,
-              "showInBar": false,
-              "barRole": "fixed"
-            },
-            "kimchi": {
-              "enabled": false,
-              "showInBar": false,
-              "barRole": "fixed"
-            },
-            "local": {
-              "enabled": false,
-              "showInBar": false,
-              "barRole": "fixed"
-            },
-            "minimax": {
-              "enabled": false,
-              "showInBar": false,
-              "barRole": "fixed"
-            },
-            "muse": {
-              "enabled": false,
-              "showInBar": false,
-              "barRole": "fixed"
-            },
-            "ollama": {
-              "enabled": false,
-              "showInBar": false,
-              "barRole": "fixed"
-            },
-            "opencode": {
-              "enabled": false,
-              "showInBar": false,
-              "barRole": "fixed"
-            },
-            "synthetic": {
-              "enabled": false,
-              "showInBar": false,
-              "barRole": "fixed"
-            },
-            "vibe": {
-              "enabled": false,
-              "showInBar": false,
-              "barRole": "fixed"
-            },
-            "qwen": {
-              "enabled": false,
-              "showInBar": false,
-              "barRole": "fixed"
             }
           },
-          "barMode": "all",
-          "warnThresholdPct": 75,
-          "criticalThresholdPct": 90,
-          "barLabelMode": "full",
-          "barCycleSlots": 1,
-          "barCycleIntervalSec": 3,
-          "notificationsEnabled": true,
-          "providerOrder": "[\"claude\",\"codex\"]",
-          "colorfulUsageMeters": false,
+          "refreshIntervalSec": 300,
           "showAvailablePercentage": false,
           "syncMode": false,
-          "openInDetailedView": false
+          "warnThresholdPct": 75
         },
         {
           "id": "omarchy.system-update"
         },
         {
-          "id": "ruixen.quickactions"
-        },
-        {
           "id": "omarchy.power",
           "showPercentage": true
-        },
-        {
-          "id": "ruixen.settingsbutton"
-        },
-        {
-          "id": "omarchy.monitor"
         }
       ],
-      "centerBegin": [],
-      "centerEnd": [],
       "tray": []
     },
-    "docked": false
+    "position": "top",
+    "transparent": true
+  },
+  "dock": {
+    "visibility": "hidden"
   },
   "idle": {
     "lock": 300,
@@ -277,22 +287,10 @@
   },
   "plugins": [
     {
-      "id": "ruixen.settings"
-    },
-    {
-      "id": "ruixen.media"
-    },
-    {
-      "id": "ruixen.wallpaper"
-    },
-    {
-      "id": "ruixen.notch"
-    },
-    {
-      "id": "ruixen.frame-widget"
-    },
-    {
       "id": "io.voxtype.settings"
+    },
+    {
+      "id": "io.github.mtolhuys.fathom"
     }
   ],
   "version": 1

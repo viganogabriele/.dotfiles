@@ -108,16 +108,6 @@ o.bind("F9", "Voxtype start recording", "voxtype record start")
 o.bind("F9", "Voxtype stop recording", "voxtype record stop", { release = true })
 -- END Voxtype push-to-talk
 
--- BEGIN Ruixen Shell
--- Ruixen non tocca le keybinding in fase di installazione, queste sono aggiunte a mano.
--- o.bind("SUPER + R", "Ruixen Settings",
---   "omarchy-shell shell toggle ruixen.settings")
--- o.bind("SUPER + SHIFT + R", "Ruixen Settings: Audio",
---   "omarchy-shell shell summon ruixen.settings '{\"section\":\"audio\"}'")
--- o.bind("SUPER + N", "Ruixen notch dashboard",
---   "omarchy-shell ruixen.notch toggleDashboard")
--- END Ruixen Shell
-
 hl.bind("CTRL + SHIFT + 2", hl.dsp.global("com.t3tools.T3Code:capture-window"))
 
 -- Keep the pre-4.5 layout: SUPER+SPACE opens the app launcher, SUPER+ALT+SPACE the Omarchy menu.

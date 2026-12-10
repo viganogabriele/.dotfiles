@@ -129,36 +129,16 @@ ChatGPT-as-app, etc.) are just `.desktop` files, invisible to both the
 pacman prune step and the plugin list. Manage those directly with
 `omarchy-webapp-remove` / `omarchy-webapp-install`.
 
-### Ruixen Shell local fix
+### Bar and Hyprland overrides
 
-The 2026-10-14 dock-background fix keeps the growing tray/widget background
-in the same window as the icons. It is saved as a minimal patch because
-Ruixen is installed separately from `~/dev/ruixen-shell`, not by Stow or
-`pkglist_omarchy_plugins.txt`.
+The bar is the marketplace plugin Station (`yakumy.station`), installed from
+`pkglist_omarchy_plugins.txt` like every other plugin. Ruixen Shell, used
+before it, was removed on 2026-12-10.
 
-After pulling these dotfiles on the other machine, apply the fix:
-
-```bash
-git -C ~/dev/ruixen-shell apply --check ~/.dotfiles/personal/.local/share/dotfiles/ruixen/same-window-dock.patch
-git -C ~/dev/ruixen-shell apply ~/.dotfiles/personal/.local/share/dotfiles/ruixen/same-window-dock.patch
-(cd ~/dev/ruixen-shell && ./install.sh)
-cd ~/.dotfiles && stow hypr personal
-hyprctl reload && omarchy restart shell
-```
-
-If `apply --check` fails, use `git apply --reverse --check` with the same
-patch path to check whether the fix is already applied. Otherwise inspect
-the upstream change before applying it; do not force the patch or discard
-local edits. The patch was verified against Ruixen commit `f1c4a0a`.
-
-The shared Hyprland settings also open Settings through the current
-`ruixen.launcher` plugin and load `hypr.opacity` last, keeping opacity
-uniform when focus changes. The subsequent `hypr.window-layout` override
-preserves the original mouse-border resizing, 2px inner gaps, 4px outer gaps,
-and 10px window corners across desktop-profile updates. Back up any real
-config files before resolving
-Stow conflicts; Ruixen's installer may have replaced previously stowed
-files.
+`hyprland.lua` loads `hypr.opacity` after the desktop profiles, keeping
+opacity uniform when focus changes, and then `hypr.window-layout`, which
+preserves mouse-border resizing, 2px inner gaps, 4px outer gaps and 10px
+window corners across desktop-profile updates.
 
 ### Galaxy Buds plugin on Omarchy 4.5
 
@@ -168,7 +148,7 @@ Omarchy 4.5, both in one patch until upstream catches up:
 - 4.5's base `Panel` already defines `onOpenedChanged`, so the plugin's own
   handler failed to load ("Property value set multiple times"); it now uses a
   `Connections` block.
-- 4.5 gives widgets hosted by a replacement bar (Ruixen) a service-less shell
+- 4.5 gives widgets hosted by a replacement bar a service-less shell
   facade, so the panel showed "The plugin service is not running" while the
   service was fine. A `BudsBridge` singleton (plus `qmldir`) lets the service
   hand itself to the panel.
