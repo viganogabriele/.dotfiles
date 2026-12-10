@@ -1,5 +1,4 @@
 aislandener.galaxy-buds https://github.com/aislandener/galaxy-buds-control.git
-crmne.hyprmoncfg https://github.com/crmne/omarchy-hyprmoncfg.git
 hamsti.vitals https://github.com/thehamsti/omarchy-vitals.git
 io.github.ajanraj.disposable-email https://github.com/ajanraj/omarchy-disposable-email.git
 io.github.mtolhuys.fathom https://github.com/mtolhuys/fathom

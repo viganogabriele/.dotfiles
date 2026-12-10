@@ -3,7 +3,6 @@ downgrade
 effectcraft-bin
 elephant-calc
 galaxybudsclient-bin
-hyprmoncfg
 ipscan
 konica-minolta-beu-driver
 legcord

@@ -37,10 +37,6 @@
 -- hl.config({ misc = { vrr = 2 } })
 
 -- Kept from your earlier monitors.lua, which is saved as monitors.lua.bak.1796462693.
--- BEGIN hyprmoncfg wake settings
--- Shared with Omarchy while hyprmoncfg manages displays.
-hl.monitor({ output = "eDP-1", mode = "preferred", position = "1509x-720", scale = 1.2 })
--- END hyprmoncfg wake settings
 
 -- Per-machine values (scale, layout) live in monitors.local.lua, which is
 -- gitignored (see monitors.local.lua.example): the laptop's HiDPI panel and

@@ -224,9 +224,6 @@
           "id": "io.github.ajanraj.disposable-email"
         },
         {
-          "id": "crmne.hyprmoncfg"
-        },
-        {
           "hiddenBackends": "",
           "id": "jkoestinger.vpn"
         },
