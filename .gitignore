@@ -4,3 +4,6 @@
 # Per-machine overrides — never synced, see the .example file next to each.
 hypr/.config/hypr/monitors.local.lua
 
+
+# Claude memory: private, never synced.
+claude-memory/
